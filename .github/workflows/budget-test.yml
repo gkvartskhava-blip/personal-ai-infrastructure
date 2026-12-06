@@ -1,0 +1,16 @@
+name: Budget controller test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  budget-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test budget guard without AI calls
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python3 shared/budget_controller.py
