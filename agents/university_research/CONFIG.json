@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "agent_name": "University Research Agent",
+  "system_prompt_file": "MASTER_SYSTEM_PROMPT.md",
+  "research_id": "poland-lithuania-estonia-bachelor-2027-002",
+  "research": {
+    "target_countries": [
+      "Poland",
+      "Lithuania",
+      "Estonia"
+    ],
+    "primary_fields": [
+      "Computer Science",
+      "Software Engineering",
+      "Game Development",
+      "Game Design",
+      "Game Art",
+      "Artificial Intelligence",
+      "Information Technology",
+      "Digital Business",
+      "Technology Management",
+      "Cybersecurity"
+    ],
+    "secondary_fields": [
+      "Computer Graphics",
+      "Interactive Media",
+      "Creative Technologies",
+      "Digital Media",
+      "Data Science",
+      "Cybersecurity"
+    ],
+    "technology_business_fields": [
+      "Business Informatics",
+      "Digital Business",
+      "Technology Management",
+      "Information Systems",
+      "Business Analytics",
+      "Digital Transformation",
+      "Innovation and Entrepreneurship",
+      "Creative Computing",
+      "Human-Computer Interaction",
+      "Digital Product Development"
+    ],
+    "discover_related_fields": true,
+    "related_fields_instruction": "Discover other relevant programs at the intersection of technology, innovation, entrepreneurship and business. Evaluate curriculum rather than title alone. Explain relevance separately.",
+    "learning_objectives": [
+      "Programming",
+      "Software development",
+      "Game development",
+      "Visual game design",
+      "Artificial intelligence",
+      "3D modelling and animation",
+      "Real-world projects",
+      "Technology product development",
+      "Business and entrepreneurship"
+    ],
+    "require_all_learning_objectives": false,
+    "degree_level": "Bachelor's",
+    "instruction_language": "English",
+    "require_fully_english_taught": true,
+    "intake": {
+      "year": 2027,
+      "month": 9,
+      "academic_year": "2027-2028"
+    },
+    "institution_types": [
+      "Public",
+      "Private",
+      "Universities of Applied Sciences"
+    ],
+    "require_official_recognition": true,
+    "require_international_applicant_eligibility": true,
+    "allow_previous_year_data_with_label": true,
+    "include_other_countries_as_separate_alternatives": true,
+    "expected_universities_min": 15,
+    "expected_universities_max": 20,
+    "expected_count_is_hard_limit": false,
+    "max_programmes": null,
+    "discovery_then_deep_research": true
+  },
+  "applicant": {
+    "citizenship": "Georgia",
+    "applicant_category": "Non-EU international applicant",
+    "education_level": "Completed secondary education",
+    "secondary_education_country": null,
+    "english_test_results": null
+  },
+  "tuition": {
+    "currency": "EUR",
+    "preferred_annual_max": 5000,
+    "absolute_annual_max": 6500,
+    "max_applies_to_tuition_only": true,
+    "research_living_costs": true,
+    "research_scholarships": true,
+    "keep_unknown_tuition_in_conditional_list": true,
+    "allow_over_budget_if_funding_possible_as_separate_alternative": true,
+    "require_exchange_rate_source_and_date": true
+  },
+  "admissions": {
+    "prefer_no_entrance_exam": true,
+    "prefer_interview_or_portfolio_options": true,
+    "include_programmes_with_math_exam": true,
+    "include_programmes_with_other_exams": true,
+    "research_exam_topics_formats_and_sample_papers": true,
+    "research_official_preparation_resources": true,
+    "distinguish_school_subject_grades_from_entrance_exams": true,
+    "unknown_exam_requirement_is_not_no_exam": true,
+    "prepare_university_inquiry_drafts_when_needed": true
+  },
+  "verification": {
+    "require_primary_sources_for_critical_claims": true,
+    "require_source_url": true,
+    "require_checked_date": true,
+    "require_academic_year_where_relevant": true,
+    "independent_cross_check_where_possible": true,
+    "fact_statuses": [
+      "VERIFIED",
+      "PARTIALLY VERIFIED",
+      "PREVIOUS YEAR",
+      "UNVERIFIED",
+      "CONFLICTING",
+      "NOT AVAILABLE",
+      "ESTIMATED"
+    ],
+    "never_invent_missing_data": true
+  },
+  "evaluation": {
+    "max_score": 100,
+    "criterion_rating_scale": {
+      "min": 0,
+      "max": 5
+    },
+    "weights": {
+      "program_content": 25,
+      "career_and_employment": 20,
+      "practical_learning": 15,
+      "financial_affordability": 15,
+      "admission_requirements": 10,
+      "university_quality": 10,
+      "international_student_environment": 5
+    },
+    "unassessable_criterion": null,
+    "report_assessed_weight_and_earned_points": true,
+    "separate_provisional_rankings": true
+  },
+  "execution": {
+    "platform": "python_github_actions_supabase_cloudflare_workers_telegram",
+    "initial_research_max_calendar_days": 5,
+    "timezone": "Asia/Tbilisi",
+    "start_mode": "manual",
+    "daily_research_times": [
+      "09:00",
+      "13:00",
+      "17:00"
+    ],
+    "daily_report_time": "20:00",
+    "day_plan": [
+      {
+        "day": 1,
+        "phase": "Discovery",
+        "scope": "All target countries: registries, program discovery and initial filters"
+      },
+      {
+        "day": 2,
+        "phase": "Deep Research A",
+        "scope": "First priority country or first batch of matching programmes"
+      },
+      {
+        "day": 3,
+        "phase": "Deep Research B",
+        "scope": "Remaining countries or programme batches"
+      },
+      {
+        "day": 4,
+        "phase": "Career and Exams",
+        "scope": "Labour market, entrance exam materials and additional opportunities"
+      },
+      {
+        "day": 5,
+        "phase": "Final Analysis",
+        "scope": "Verification, ranking, comparison tables, application calendar and final report"
+      }
+    ],
+    "finish_early_if_complete": true,
+    "deliver_partial_results_at_deadline": true,
+    "automatic_scheduler_enabled": false,
+    "max_retries_per_failed_request": 2
+  },
+  "api_budget": {
+    "currency": "USD",
+    "proposed_total_initial_research_budget": 5,
+    "user_approved": false,
+    "warning_fraction": 0.8,
+    "stop_before_projected_budget_exceeded": true,
+    "include_search_tool_and_retry_costs": true,
+    "allow_paid_api_requests_without_approval": false,
+    "model": null
+  },
+  "storage": {
+    "preferred_backend_for_custom_agent": "Supabase PostgreSQL",
+    "database_path": null,
+    "output_directory": "reports",
+    "separate_research_runs": true,
+    "reuse_verified_facts_with_freshness_check": true,
+    "preserve_research_history": true,
+    "deduplicate_programmes": true,
+    "save_progress_after_each_batch": true,
+    "preserve_user_notes": true,
+    "private_by_default": true,
+    "local_test_database_path": "data/research.sqlite3"
+  },
+  "reporting": {
+    "language": "Georgian",
+    "preserve_original_programme_and_subject_names": true,
+    "daily_report": true,
+    "final_report": true,
+    "formats": [
+      "Markdown",
+      "CSV",
+      "Excel",
+      "PDF"
+    ],
+    "fallback_formats": [
+      "Markdown",
+      "CSV"
+    ],
+    "sections": [
+      "Daily progress and new results",
+      "All matching programmes",
+      "Programme detail profiles",
+      "Career intelligence",
+      "Entrance exam comparison and preparation resources",
+      "Application calendar",
+      "Additional opportunities",
+      "Evaluation and rankings",
+      "Sources and unresolved questions",
+      "Research coverage and resource use"
+    ],
+    "preferred_delivery_channel": "Telegram",
+    "delivery_channel_confirmed": true,
+    "fallback_delivery_channel": "Platform chat or local files"
+  },
+  "monitoring": {
+    "enabled": false,
+    "proposed_frequency": "weekly",
+    "requires_user_approval": true,
+    "monitor": [
+      "Application openings and deadlines",
+      "Tuition changes",
+      "Admission requirements",
+      "Entrance exam samples and updates",
+      "Scholarships",
+      "New or discontinued programmes"
+    ],
+    "separate_budget_required_for_paid_monitoring": true,
+    "budget_usd": null
+  },
+  "permissions": {
+    "allow_public_web_research": true,
+    "allow_drafting_emails": true,
+    "allow_sending_emails_without_approval": false,
+    "allow_submitting_applications_without_approval": false,
+    "allow_purchases_without_approval": false,
+    "allow_budget_increase_without_approval": false,
+    "allow_sharing_personal_information_without_approval": false
+  }
+}

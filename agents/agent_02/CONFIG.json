@@ -1,0 +1,8 @@
+{
+  "agent_id": "agent_02",
+  "name": null,
+  "status": "not_configured",
+  "enabled": false,
+  "api_budget_approved": false,
+  "schedule_enabled": false
+}

@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0",
+  "stage": "foundation",
+  "timezone": "Asia/Tbilisi",
+  "platform": {
+    "runtime": "github_actions",
+    "database": "supabase",
+    "gateway": "cloudflare_workers",
+    "messaging": "telegram",
+    "llm": "openai"
+  },
+  "agents": [
+    {
+      "id": "university_research",
+      "config": "agents/university_research/CONFIG.json",
+      "configured": true,
+      "live_enabled": false
+    },
+    {
+      "id": "agent_02",
+      "config": "agents/agent_02/CONFIG.json",
+      "configured": false,
+      "live_enabled": false
+    }
+  ],
+  "paid_api_enabled": false,
+  "scheduler_enabled": false
+}

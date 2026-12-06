@@ -1,0 +1,17 @@
+# Secrets and local files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.DS_Store
+Thumbs.db
+data/
+reports/
+*.db
+*.sqlite3
