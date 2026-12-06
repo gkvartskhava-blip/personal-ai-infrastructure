@@ -1,0 +1,72 @@
+name: Supabase connection test
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  database-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test database connection
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+
+          url = os.environ["SUPABASE_URL"].strip().rstrip("/")
+          key = os.environ["SUPABASE_SECRET_KEY"].strip()
+
+          parsed = urllib.parse.urlparse(url)
+          assert parsed.scheme == "https"
+          assert parsed.hostname and parsed.hostname.endswith(".supabase.co")
+          assert key.startswith("sb_secret_")
+
+          headers = {
+              "apikey": key,
+              "Content-Type": "application/json",
+              "Prefer": "return=representation"
+          }
+
+          request = urllib.request.Request(
+              url + "/rest/v1/agents?select=id,enabled",
+              headers=headers
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              agents = json.load(response)
+
+          assert {"university_research", "agent_02"} <= {
+              a["id"] for a in agents
+          }
+
+          print("PASS: Database read successful")
+
+          data = {
+              "agent_id": "university_research",
+              "level": "info",
+              "message": "Supabase connection test passed"
+          }
+
+          request = urllib.request.Request(
+              url + "/rest/v1/execution_logs",
+              data=json.dumps(data).encode(),
+              headers=headers,
+              method="POST"
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              rows = json.load(response)
+
+          assert rows and rows[0]["id"]
+
+          print("PASS: Database write successful")
+          print("SUPABASE CONNECTION PASSED")
+          PY
